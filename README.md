@@ -57,26 +57,27 @@
 ## Answers to Questions
 
 ### 1. What is the difference between getElementById, getElementsByClassName, and querySelector / querySelectorAll?
-
-`getElementById` picks one element using its unique id. It returns a single element directly. `getElementsByClassName` takes a class name and returns a live HTMLCollection of all matching elements, meaning if the DOM changes the collection updates automatically. On the other hand, `querySelector` uses CSS selector syntax (like `.class`, `#id`, `div > p`) and returns only the first match. `querySelectorAll` also uses CSS selectors but returns all matches as a static NodeList which does not update when DOM changes. So basically getElementById is fastest for id lookups, getElementsByClassName gives live results for classes, and querySelector/querySelectorAll are more flexible because they accept any CSS selector.
+While getElementsByClassName yields a "live" HTML, getElementById yields a single element by its ID.gathering of every element that matches. questionSelector provides greater flexibility than the specific ID/class methods by retrieving the first element that matches any CSS selector. questionIn contrast to the live collection, SelectorAll returns a static NodeList of all matches that is unaffected by changes in the DOM.
 
 ### 2. How do you create and insert a new element into the DOM?
 
-First we create the element using `document.createElement('tagName')` like `document.createElement('div')`. Then we can set its content using `textContent` or `innerHTML`, add classes with `classList.add()`, set attributes etc. After that, to put it in the page we use methods like `parentElement.appendChild(newElement)` which adds it at the end, or `parentElement.insertBefore(newElement, referenceElement)` to insert before a specific child. There is also `append()` which can add multiple nodes and text, and `prepend()` to add at the beginning.
+First, use document to create an element.createElement('tagName') and set properties such as classList or textContent to configure it. It can be added to the DOM using prepend() to put it at the beginning of a parent or appendChild() or append() to put it at the end. You can inject the element precisely where it needs to go by using insertBefore(newNode, referenceNode).
+
 
 ### 3. What is Event Bubbling? And how does it work?
 
-Event bubbling is the default behavior in the DOM where when an event happens on an element, it first runs the handler on that element, then on its parent, then on the parent's parent, and so on going upward until it reaches the document. So if I click a button inside a div inside body, the click event fires on button first, then div, then body, then html, then document. This is useful because we can catch events at a higher level instead of attaching listeners to every child element. We can stop bubbling using `event.stopPropagation()` if we dont want the event to go further up.
+An event that begins at a specific target element and "bubbles" up through its ancestors (parent, grandparent, etc.) in the DOM tree is known as event bubbling. When a button inside a <div> is clicked, for instance, the button's click event is triggered first, followed by the <div> and then the document. Higher-level components can respond to events occurring deep within their nested structure thanks to this flow.
+
 
 ### 4. What is Event Delegation in JavaScript? Why is it useful?
 
-Event delegation means instead of adding event listeners to each child element separately, we add one single listener to the parent element. Then when any child gets clicked (or any event fires), the event bubbles up to the parent where we catch it and check `event.target` to see which child was actually clicked. It is really useful because first it saves memory since we have fewer event listeners. Second, it works with dynamically added elements too - if we add new children later they automatically work because the listener is on the parent. In my project I could use it on the jobs container to handle all button clicks from one place.
+By attaching a single event listener to a parent element, you can manage events for all of its present and future children using the event delegation technique. by looking at the event.target, the parent can determine which particular child set off the incident and react appropriately. Because it uses less memory and manages dynamically added elements to the DOM automatically, this pattern is very effective.
+
 
 ### 5. What is the difference between preventDefault() and stopPropagation() methods?
 
-`preventDefault()` stops the browser's default action for that event. For example clicking a link navigates to the href - calling preventDefault stops that navigation. Submitting a form reloads the page - preventDefault stops the reload. It does not stop the event from bubbling though. `stopPropagation()` is different - it stops the event from bubbling up to parent elements. So if a button inside a div both have click handlers, stopPropagation on the button handler prevents the div handler from firing. But it does not stop the default browser behavior. They solve different problems basically - one controls browser defaults, other controls event flow.
+`PreventDefault() halts the browser's default actions, like stopping a form from refreshing the page or a link from navigating. In order to keep parent event handlers from being triggered, stopPropagation() stops the event from "bubbling" up the DOM tree. In essence, one modifies the internal flow of the event through the DOM, while the other disables the browser's automatic response.
 
----
 
 
 **Technology Stack:**
