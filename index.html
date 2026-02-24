@@ -9,40 +9,41 @@
 <body>
 
     <header>
-        <h1 class="logo">Job Application Tracker</h1>
-        <div class="dashboard">
-            <div class="box">
-                <p class="label">Total</p>
-                <p id="totalNum" class="count total-num">8</p>
+        <h1 class="ttl">Job Application Tracker</h1>
+
+        <div class="dash">
+            <div class="s-box">
+                <p class="s-lbl">Total</p>
+                <p id="totNum" class="s-num total-num">8</p>
             </div>
-            <div class="box">
-                <p class="label">Interview</p>
-                <p id="interviewNum" class="count iv-num">0</p>
+            <div class="s-box">
+                <p class="s-lbl">Interview</p>
+                <p id="ivNum" class="s-num iv-num">0</p>
             </div>
-            <div class="box">
-                <p class="label">Rejected</p>
-                <p id="rejectedNum" class="count rj-num">0</p>
+            <div class="s-box">
+                <p class="s-lbl">Rejected</p>
+                <p id="rjNum" class="s-num rj-num">0</p>
             </div>
         </div>
     </header>
 
     <main>
-        <div class="top-bar">
+        <div class="t-bar">
             <h2>Available Jobs</h2>
-            <p class="job-count-txt"><span id="showCount">0</span> jobs</p>
+            <p class="j-cnt"><span id="cnt">0</span> jobs</p>
         </div>
 
-        <div class="tab-area">
+        <!-- tabs -->
+        <div class="f-tabs">
             <button class="tab active" data-tab="all">All</button>
             <button class="tab" data-tab="interview">Interview</button>
             <button class="tab" data-tab="rejected">Rejected</button>
         </div>
 
-        <!-- cards go here -->
-        <div id="cardArea" class="card-area"></div>
+        <div id="cArea" class="cards"></div>
 
-        <div id="noJobs" class="no-jobs" style="display:none;">
-            <img src="https://cdn-icons-png.flaticon.com/512/4076/4076549.png" alt="empty" class="no-jobs-img">
+        <div id="noJob" class="empty" style="display:none;">
+            <img src="https://cdn-icons-png.flaticon.com/512/4076/4076549.png" alt="no jobs" class="e-img">
             <h3>No jobs available</h3>
             <p>Check back soon for new job opportunities</p>
         </div>
