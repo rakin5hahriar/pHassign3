@@ -1,54 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Job Application Tracker</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application Tracker</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1 class="ttl">Job Application Tracker</h1>
-
-        <div class="dash">
-            <div class="s-box">
-                <p class="s-lbl">Total</p>
-                <p id="totNum" class="s-num total-num">8</p>
-            </div>
-            <div class="s-box">
-                <p class="s-lbl">Interview</p>
-                <p id="ivNum" class="s-num iv-num">0</p>
-            </div>
-            <div class="s-box">
-                <p class="s-lbl">Rejected</p>
-                <p id="rjNum" class="s-num rj-num">0</p>
-            </div>
+<header>
+    <h1 class="ttl">Job Application Tracker</h1>
+    <div class="dash">
+        <div class="d-card">
+            <p class="d-lbl">Total</p>
+            <p class="d-num" id="totNum">0</p>
         </div>
-    </header>
-
-    <main>
-        <div class="t-bar">
-            <h2>Available Jobs</h2>
-            <p class="j-cnt"><span id="cnt">0</span> jobs</p>
+      <div class="d-card">
+          <p class="d-lbl">Interview</p>
+          <p class="d-num green" id="ivNum">0</p>
+      </div>
+        <div class="d-card">
+            <p class="d-lbl">Rejected</p>
+            <p class="d-num red" id="rjNum">0</p>
         </div>
+    </div>
+</header>
 
-        <!-- tabs -->
-        <div class="f-tabs">
-            <button class="tab active" data-tab="all">All</button>
-            <button class="tab" data-tab="interview">Interview</button>
-            <button class="tab" data-tab="rejected">Rejected</button>
-        </div>
+<main>
+  <div class="s-top">
+    <h2>Available Jobs</h2>
+    <p class="j-cnt"><span id="shwNum">0</span> jobs</p>
+  </div>
 
-        <div id="cArea" class="cards"></div>
+    <div class="t-bar">
+        <button class="t-btn active" onclick="swTab('all', this)">All</button>
+        <button class="t-btn" onclick="swTab('interview', this)">Interview</button>
+        <button class="t-btn" onclick="swTab('rejected', this)">Rejected</button>
+    </div>
 
-        <div id="noJob" class="empty" style="display:none;">
-            <img src="https://cdn-icons-png.flaticon.com/512/4076/4076549.png" alt="no jobs" class="e-img">
-            <h3>No jobs available</h3>
-            <p>Check back soon for new job opportunities</p>
-        </div>
-    </main>
+  <div id="jList"></div>
 
-    <script src="app.js"></script>
+  <div id="eBox" class="e-box">
+      <h3>No jobs found</h3>
+      <p>Nothing here yet</p>
+  </div>
+</main>
+
+<script src="app.js"></script>
 </body>
 </html>
